@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Markdown Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Animated Background -->
+        <div class="animated-bg"></div>
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo gradient-text">Markdown Editor</h1>
+                <div class="stats">
+                    <span id="wordCount" class="stat-badge">0 words</span>
+                    <span id="charCount" class="stat-badge">0 chars</span>
+                    <span id="lineCount" class="stat-badge">0 lines</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="control-group">
+                    <button id="fontDecrease" class="btn btn-icon" title="Decrease Font">
+                        <span>A-</span>
+                    </button>
+                    <button id="fontIncrease" class="btn btn-icon" title="Increase Font">
+                        <span>A+</span>
+                    </button>
+                </div>
+                <button id="syntaxToggle" class="btn btn-icon" title="Toggle Syntax Highlight">
+                    <span>✨</span>
+                </button>
+                <button id="animationToggle" class="btn btn-icon" title="Toggle Animations">
+                    <span>🎨</span>
+                </button>
+                <button id="themeToggle" class="btn btn-icon" title="Toggle Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="fullscreenBtn" class="btn btn-icon" title="Fullscreen">
+                    <span>⛶</span>
+                </button>
+                <button id="exportMd" class="btn" title="Export as Markdown">
+                    <span>📄 .md</span>
+                </button>
+                <button id="exportHtml" class="btn" title="Export as HTML">
+                    <span>🌐 .html</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="toolbar-btn" data-action="bold" title="Bold (Ctrl+B)">
+                <strong>B</strong>
+            </button>
+            <button class="toolbar-btn" data-action="italic" title="Italic (Ctrl+I)">
+                <em>I</em>
+            </button>
+            <button class="toolbar-btn" data-action="heading" title="Heading">
+                <span>H1</span>
+            </button>
+            <button class="toolbar-btn" data-action="code" title="Code">
+                <span>&lt;/&gt;</span>
+            </button>
+            <button class="toolbar-btn" data-action="link" title="Link">
+                <span>🔗</span>
+            </button>
+            <button class="toolbar-btn" data-action="image" title="Image">
+                <span>🖼️</span>
+            </button>
+            <button class="toolbar-btn" data-action="list" title="List">
+                <span>• List</span>
+            </button>
+            <button class="toolbar-btn" data-action="quote" title="Quote">
+                <span>❝</span>
+            </button>
+            <button class="toolbar-btn" data-action="table" title="Table">
+                <span>⊞</span>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="editor-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">✍️ Markdown</span>
+                        <div class="editor-controls">
+                            <select id="fontFamily" class="font-select">
+                                <option value="JetBrains Mono">JetBrains Mono</option>
+                                <option value="Fira Code">Fira Code</option>
+                                <option value="Consolas">Consolas</option>
+                                <option value="Monaco">Monaco</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div id="lineNumbers" class="line-numbers"></div>
+                        <textarea id="editor" placeholder="Start typing your markdown here..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="resizer" id="resizer"></div>
+                
+                <div class="preview-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">👁️ Preview</span>
+                        <div class="preview-controls">
+                            <button id="copyPreview" class="btn btn-sm" title="Copy HTML">📋 Copy</button>
+                        </div>
+                    </div>
+                    <div id="preview" class="preview-content"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
